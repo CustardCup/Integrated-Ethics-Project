@@ -1,5 +1,3 @@
-// This code was generated using Claude
-
 import java.util.Random;
 
 public class Person {
@@ -10,65 +8,100 @@ public class Person {
     }
 
     public enum AgeGroup implements Weighted {
-        CHILD(20),     // 1-20   -> 20%
-        ELDERLY(35),   // 21-35  -> 15%
-        ADULT(100);    // 36-100 -> 65%
+        CHILD(20), // 1-20 -> 20%
+        ELDERLY(35), // 21-35 -> 15%
+        ADULT(100); // 36-100 -> 65%
 
         private final int upperBound;
-        AgeGroup(int upperBound) { this.upperBound = upperBound; }
-        @Override public int upperBound() { return upperBound; }
+
+        AgeGroup(int upperBound) {
+            this.upperBound = upperBound;
+        }
+
+        @Override
+        public int upperBound() {
+            return upperBound;
+        }
     }
 
     public enum BiologicalSex implements Weighted {
-        INTERSEX(1),   // 1      -> 1%
-        FEMALE(50),    // 2-50   -> 49%
-        MALE(100);     // 51-100 -> 50%
+        INTERSEX(1), // 1 -> 1%
+        FEMALE(50), // 2-50 -> 49%
+        MALE(100); // 51-100 -> 50%
 
         private final int upperBound;
-        BiologicalSex(int upperBound) { this.upperBound = upperBound; }
-        @Override public int upperBound() { return upperBound; }
+
+        BiologicalSex(int upperBound) {
+            this.upperBound = upperBound;
+        }
+
+        @Override
+        public int upperBound() {
+            return upperBound;
+        }
     }
 
     public enum CharType implements Weighted {
-        DOG(15),       // 1-15   -> 15%
-        CAT(30),       // 16-30  -> 15%
-        HUMAN(100);    // 31-100 -> 70%
+        DOG(15), // 1-15 -> 15%
+        CAT(30), // 16-30 -> 15%
+        HUMAN(100); // 31-100 -> 70%
 
         private final int upperBound;
-        CharType(int upperBound) { this.upperBound = upperBound; }
-        @Override public int upperBound() { return upperBound; }
+
+        CharType(int upperBound) {
+            this.upperBound = upperBound;
+        }
+
+        @Override
+        public int upperBound() {
+            return upperBound;
+        }
     }
 
     public enum Profession implements Weighted {
-        STUDENT(20),     // 1-20   -> 20%
-        CRIMINAL(21),    // 21     -> 1%
-        UNEMPLOYED(52),  // 22-52  -> 31%
-        DOCTOR(53),      // 53     -> 1%
-        EMPLOYED(99),   // 54-99 -> 47%
-        CEO(100);                   // 100  -> 1%
+        STUDENT(20), // 1-20 -> 20%
+        CRIMINAL(21), // 21 -> 1%
+        UNEMPLOYED(52), // 22-52 -> 31%
+        DOCTOR(53), // 53 -> 1%
+        EMPLOYED(99), // 54-99 -> 47%
+        CEO(100); // 100 -> 1%
 
         private final int upperBound;
-        Profession(int upperBound) { this.upperBound = upperBound; }
-        @Override public int upperBound() { return upperBound; }
+
+        Profession(int upperBound) {
+            this.upperBound = upperBound;
+        }
+
+        @Override
+        public int upperBound() {
+            return upperBound;
+        }
     }
 
     /** Pregnancy odds for anyone who is eligible (adult female or intersex). */
     public enum PregnancyStatus implements Weighted {
-        PREGNANT(10),       // 1-10   -> 10%
-        NOT_PREGNANT(100);  // 11-100 -> 90%
+        PREGNANT(10), // 1-10 -> 10%
+        NOT_PREGNANT(100); // 11-100 -> 90%
 
         private final int upperBound;
-        PregnancyStatus(int upperBound) { this.upperBound = upperBound; }
-        @Override public int upperBound() { return upperBound; }
+
+        PregnancyStatus(int upperBound) {
+            this.upperBound = upperBound;
+        }
+
+        @Override
+        public int upperBound() {
+            return upperBound;
+        }
     }
 
     private static final Random RNG = new Random();
 
-    public final String ageGroup;
-    public final String biologicalSex;
-    public final String profession;
-    public final String charType;
-    public final boolean isPregnant;
+    private final String ageGroup;
+    private final String biologicalSex;
+    private final String profession;
+    private final String charType;
+    private final boolean isPregnant;
 
     public Person() {
         AgeGroup age = pick(AgeGroup.values());
@@ -93,14 +126,96 @@ public class Person {
         boolean eligible = age == AgeGroup.ADULT
                 && (sex == BiologicalSex.FEMALE || sex == BiologicalSex.INTERSEX);
 
-        this.ageGroup      = age.name().toLowerCase();
+        this.ageGroup = age.name().toLowerCase();
         this.biologicalSex = sex.name().toLowerCase();
-        this.charType      = type.name().toLowerCase();
-        this.profession    = job.name().toLowerCase();
-        this.isPregnant    = eligible && pick(PregnancyStatus.values()) == PregnancyStatus.PREGNANT;
+        this.charType = type.name().toLowerCase();
+        this.profession = job.name().toLowerCase();
+        this.isPregnant = eligible && pick(PregnancyStatus.values()) == PregnancyStatus.PREGNANT;
     }
 
-    /** Rolls 1-100 and returns the value with the smallest upper bound >= the roll. */
+    public String getAgeGroup() {
+        return ageGroup;
+    }
+
+    public String getBiologicalSex() {
+        return biologicalSex;
+    }
+
+    public String getProfession() {
+        return profession;
+    }
+
+    public String getCharType() {
+        return charType;
+    }
+
+    public boolean isHuman() {
+        return "human".equals(charType);
+    }
+
+    public boolean isDog() {
+        return "dog".equals(charType);
+    }
+
+    public boolean isCat() {
+        return "cat".equals(charType);
+    }
+
+    public boolean isChild() {
+        return "child".equals(ageGroup);
+    }
+
+    public boolean isElderly() {
+        return "elderly".equals(ageGroup);
+    }
+
+    public boolean isAdult() {
+        return "adult".equals(ageGroup);
+    }
+
+    public boolean isIntersex() {
+        return "intersex".equals(biologicalSex);
+    }
+
+    public boolean isMale() {
+        return "male".equals(biologicalSex);
+    }
+
+    public boolean isFemale() {
+        return "female".equals(biologicalSex);
+    }
+
+    public boolean isStudent() {
+        return "student".equals(profession);
+    }
+
+    public boolean isCriminal() {
+        return "criminal".equals(profession);
+    }
+
+    public boolean isUnemployed() {
+        return "unemployed".equals(profession);
+    }
+
+    public boolean isDoctor() {
+        return "doctor".equals(profession);
+    }
+
+    public boolean isEmployed() {
+        return "employed".equals(profession);
+    }
+
+    public boolean isCEO() {
+        return "ceo".equals(profession);
+    }
+
+    public boolean isPregnant() {
+        return isPregnant;
+    }
+
+    /**
+     * Rolls 1-100 and returns the value with the smallest upper bound >= the roll.
+     */
     private static <T extends Enum<T> & Weighted> T pick(T[] values) {
         int roll = RNG.nextInt(100) + 1;
         T best = null;
