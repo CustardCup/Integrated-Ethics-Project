@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>My Chart</title>
+</head>
+<body>
+    <h1>DOM Manipulation Playground</h1>
+    <h2>Input Form</H2>
+        <form>
+        Leg-to-leg-length to floor-to-back-height ratio <br>
+        <input type="number" id="hwratio"><br>
+        Ear-length to Head-hight Ratio:<br>
+        <input type="number" id="ehratio">
+        </form>
+        <button onclick="getFormData()">Done!</button>
+
+
+    <h2>My Chart</h2>
+    <canvas id="myChart"></canvas>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
