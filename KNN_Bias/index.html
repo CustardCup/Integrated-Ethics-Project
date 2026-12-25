@@ -10,12 +10,18 @@
     <h1>DOM Manipulation Playground</h1>
     <h2>Input Form</H2>
         <form>
-        Leg-to-leg-length to floor-to-back-height ratio <br>
-        <input type="number" id="hwratio"><br>
+        Leg-to-leg-length to floor-to-back-height ratio:<br>
+        <input type="number" step="0.01" min="0" placeholder="0.00" id="hwRatio"><br>
         Ear-length to Head-hight Ratio:<br>
-        <input type="number" id="ehratio">
+        <input type="number" step="0.01" min="0" placeholder="0.00" id="ehRatio"><br>
+        What class of animal is this?<br>
+        <select id="classPick" name="animals">
+            <option value="dog">Dog</option>
+            <option value="cat">Cat</option>
+            <option value="rabbit">Rabbit</option>
+        </select> <br>
+        <button id="addPointBtn">Done!</button>
         </form>
-        <button onclick="getFormData()">Done!</button>
 
 
     <h2>My Chart</h2>
