@@ -59,4 +59,23 @@ const myChart = new Chart('myChart', {
   });
 
 // Images
+const pictureHeading = document.getElementById("pictureHeading");
+
+const startBtn = document.createElement("Button");
+startBtn.textContent = "Get Picture";
+
 const img = document.createElement("img");
+img.style.width="300px";
+
+pictureHeading.appendChild(startBtn);
+pictureHeading.appendChild(img);
+
+let i=1;
+const numPics = 9;
+function getNewImage() {
+    if (i==numPics-1) {return}
+    img.src = "./images/img" + i + ".jpg";
+    i++;
+}
+
+startBtn.addEventListener("click", getNewImage);
