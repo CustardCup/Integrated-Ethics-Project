@@ -57,3 +57,6 @@ const myChart = new Chart('myChart', {
       }
     }
   });
+
+// Images
+const img = document.createElement("img");

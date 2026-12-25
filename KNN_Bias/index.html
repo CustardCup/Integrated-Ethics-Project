@@ -7,27 +7,32 @@
     <title>My Chart</title>
 </head>
 <body>
-    <h1>DOM Manipulation Playground</h1>
-    <h2>Input Form</H2>
-        <form>
-        Leg-to-leg-length to floor-to-back-height ratio:<br>
-        <input type="number" step="0.01" min="0" placeholder="0.00" id="hwRatio"><br>
-        Ear-length to Head-hight Ratio:<br>
-        <input type="number" step="0.01" min="0" placeholder="0.00" id="ehRatio"><br>
-        What class of animal is this?<br>
-        <select id="classPick" name="animals">
-            <option value="dog">Dog</option>
-            <option value="cat">Cat</option>
-            <option value="rabbit">Rabbit</option>
-        </select> <br>
-        <button id="addPointBtn">Done!</button>
-        </form>
+    <div id="info-section"></div>
+        <h1>DOM Manipulation Playground</h1>
+            <h2>Input Form</H2>
+                <form>
+                Leg-to-leg-length to floor-to-back-height ratio:<br>
+                <input type="number" step="0.01" min="0" placeholder="0.00" id="hwRatio"><br>
+                Ear-length to Head-hight Ratio:<br>
+                <input type="number" step="0.01" min="0" placeholder="0.00" id="ehRatio"><br>
+                What class of animal is this?<br>
+                <select id="classPick" name="animals">
+                    <option value="dog">Dog</option>
+                    <option value="cat">Cat</option>
+                    <option value="rabbit">Rabbit</option>
+                </select> <br>
+                <button id="addPointBtn">Done!</button>
+                </form>
+                
+        
+    </div>
 
-
-    <h2>My Chart</h2>
-    <canvas id="myChart"></canvas>
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
-    <script src="main.js"></script>
+    <div id="chart-section">
+        <h2>My Chart</h2>
+        <canvas id="myChart"></canvas>
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
+        <script src="main.js"></script>
+    </div>
 </body>
 </html>
