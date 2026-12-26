@@ -1,0 +1,23 @@
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+#info-section {
+    display: flex;
+    gap: 50px;
+}
+
+#form-section {
+    display: flex;
+    flex-direction: column;
+}
+
+#picture-section {
+    display: flex;
+    flex-direction: column;
+}
+
+#pic {
+    min-height: 375px;
+}

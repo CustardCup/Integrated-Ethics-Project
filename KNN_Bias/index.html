@@ -7,14 +7,19 @@
     <title>My Chart</title>
 </head>
 <body>
-    <div id="info-section"></div>
-        <h1>DOM Manipulation Playground</h1>
-            <h2>Input Form</H2>
+    <h1 id="title">Train a KNN Algorithm!</h1>
+    <div id="info-section">
+        <div id="form-section">
+            <h2>Input Form</h2>
                 <form>
-                Leg-to-leg-length to floor-to-back-height ratio:<br>
-                <input type="number" step="0.01" min="0" placeholder="0.00" id="hwRatio"><br>
-                Ear-length to Head-hight Ratio:<br>
-                <input type="number" step="0.01" min="0" placeholder="0.00" id="ehRatio"><br>
+                Floor-to-back heigh in pixels:<br>
+                <input type="number" min="0" placeholder="0" id="animalHeight"><br>
+                Leg-to-leg length in pixels:<br>
+                <input type="number" min="0" placeholder="0" id="animalWidth"><br>
+                Ear length in pixels:<br>
+                <input type="number" min="0" placeholder="0" id="animalEarLength"><br>
+                Head width in pixels:<br>
+                <input type="number" min="0" placeholder="0" id="animalHeadWidth"><br>
                 What class of animal is this?<br>
                 <select id="classPick" name="animals">
                     <option value="dog">Dog</option>
@@ -23,12 +28,13 @@
                 </select> <br>
                 <button id="addPointBtn">Done!</button>
                 </form>
-            <h2 id="pictureHeading">Animal Picture</h2>
-            
-
-                
-        
-    </div>
+        </div>
+        <div id="picture-section">
+            <h2>Animal Picture</h2>
+            <img id="pic">
+        </div>
+     </div>
+    
 
     <div id="chart-section">
         <h2>My Chart</h2>
@@ -37,5 +43,6 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js"></script>
         <script src="main.js"></script>
     </div>
+
 </body>
 </html>
