@@ -1,0 +1,4 @@
+- User adds points (button to finish)
+- Test point is introduced (button to introduce?)
+- Three rings are made around the test point to indicate its three nearest neighbours 
+- The vote is done to change its colour (pop-up vote box)
